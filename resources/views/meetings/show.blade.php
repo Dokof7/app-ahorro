@@ -172,7 +172,7 @@
                                 @if($isAbsent)<span class="badge badge-danger ml-1"><i class="fas fa-times-circle mr-1"></i>Falta</span>@endif
                             </td>
                             <td>
-                                <input type="number" min="0" max="25" name="contributions[{{ $i }}][shares]"
+                                <input type="number" min="0" max="{{ \App\Models\MeetingContribution::MAX_SHARES }}" name="contributions[{{ $i }}][shares]"
                                     value="{{ $contribution->shares ?? 0 }}"
                                     class="form-control form-control-sm contribution-input" style="width:75px"
                                     data-row="{{ $i }}" data-field="shares">

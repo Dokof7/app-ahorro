@@ -33,7 +33,7 @@ class ContributionApiController extends Controller
             $data = $request->validate([
                 'contributions' => 'required|array',
                 'contributions.*.id' => 'required|exists:meeting_contributions,id',
-                'contributions.*.shares' => 'required|integer|min:0|max:25',
+                'contributions.*.shares' => 'required|integer|min:0|max:' . MeetingContribution::MAX_SHARES,
                 'contributions.*.emergency_fund' => 'nullable|numeric|min:0',
                 'contributions.*.fine' => 'nullable|numeric|min:0',
                 'contributions.*.confirmed' => 'boolean',

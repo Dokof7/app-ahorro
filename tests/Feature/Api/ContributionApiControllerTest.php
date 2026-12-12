@@ -45,6 +45,22 @@ class ContributionApiControllerTest extends TestCase
         $this->assertEquals(50, $c2->fresh()->savings); // 2 shares * 25
     }
 
+    public function test_non_partial_group_accepts_up_to_fifty_shares_per_member(): void
+    {
+        $group = $this->makeGroup(['registration_mode' => 'full']);
+        $meeting = $this->makeMeeting($group);
+        $member = $this->makeMember($group);
+        $c = MeetingContribution::create(['meeting_id' => $meeting->id, 'member_id' => $member->id, 'shares' => 0]);
+        $user = $this->makeUserWithRole('tesorero', $group);
+
+        $response = $this->actingAs($user)->postJson("/api/meetings/{$meeting->id}/contributions/bulk", [
+            'contributions' => [['id' => $c->id, 'shares' => 50]],
+        ]);
+
+        $response->assertStatus(200);
+        $this->assertEquals(1250, $c->fresh()->savings); // 50 shares * 25
+    }
+
     public function test_partial_group_bulk_contribution_persists_single_total(): void
     {
         $group = $this->makeGroup(['registration_mode' => 'partial']);
@@ -76,7 +92,7 @@ class ContributionApiControllerTest extends TestCase
 
         $response = $this->actingAs($user)->postJson("/api/meetings/{$meeting->id}/contributions/bulk", [
             'contributions' => [
-                ['id' => $c1->id, 'shares' => 26, 'emergency_fund' => 0, 'fine' => 0],
+                ['id' => $c1->id, 'shares' => 51, 'emergency_fund' => 0, 'fine' => 0],
             ],
         ]);
 
